@@ -1,0 +1,211 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.375rem;
+
+    /* JustNowPublish Dark Navy Theme */
+    --background: 0.12 0.032 240;
+    --foreground: 0.97 0.01 260;
+    --card: 0.15 0.038 240;
+    --card-foreground: 0.97 0.01 260;
+    --popover: 0.13 0.035 240;
+    --popover-foreground: 0.97 0.01 260;
+    --primary: 0.72 0.14 220;
+    --primary-foreground: 0.12 0.032 240;
+    --secondary: 0.22 0.045 240;
+    --secondary-foreground: 0.97 0.01 260;
+    --muted: 0.19 0.04 240;
+    --muted-foreground: 0.62 0.03 240;
+    --accent: 0.78 0.14 200;
+    --accent-foreground: 0.12 0.032 240;
+    --destructive: 0.65 0.2 15;
+    --destructive-foreground: 0.97 0.01 260;
+    --border: 0.22 0.04 240;
+    --input: 0.22 0.04 240;
+    --ring: 0.72 0.14 220;
+    --chart-1: 0.76 0.17 150;
+    --chart-2: 0.65 0.2 15;
+    --chart-3: 0.72 0.14 220;
+    --chart-4: 0.87 0.15 85;
+    --chart-5: 0.78 0.14 200;
+    --sidebar: 0.11 0.03 240;
+    --sidebar-foreground: 0.97 0.01 260;
+    --sidebar-primary: 0.72 0.14 220;
+    --sidebar-primary-foreground: 0.97 0.01 260;
+    --sidebar-accent: 0.15 0.038 240;
+    --sidebar-accent-foreground: 0.97 0.01 260;
+    --sidebar-border: 0.22 0.04 240;
+    --sidebar-ring: 0.72 0.14 220;
+
+    /* Custom brand tokens */
+    --nav-bg: #0a1322;
+    --page-bg: #0b1220;
+    --page-bg2: #0e1a2d;
+    --ticker-bg: #12cfea;
+    --ticker-text: #0a1322;
+    --card-bg: #0f1e33;
+    --card-hover: #132642;
+    --border-color: #1e2d44;
+    --text-primary: #f2f5ff;
+    --text-secondary: #a6b3c8;
+    --text-muted: #7f8ca6;
+    --accent-blue: #22b8ff;
+    --accent-cyan: #19d3f3;
+    --breaking-bg: #f2d35c;
+    --breaking-text: #1a1a1a;
+    --market-up: #35d07f;
+    --market-down: #ff5b6b;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: linear-gradient(135deg, var(--page-bg) 0%, var(--page-bg2) 100%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Ticker scroll animation */
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  animation: ticker-scroll 40s linear infinite;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* LIVE pulse animation */
+@keyframes live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+}
+
+.live-dot {
+  animation: live-pulse 1.5s ease-in-out infinite;
+}
+
+/* Card hover lift */
+.news-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.news-card:hover {
+  background: var(--card-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0, 116, 217, 0.18), 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Search overlay fade */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.search-overlay {
+  animation: fade-in 0.2s ease-out;
+}
+
+/* Section heading line */
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.section-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border-color);
+}
+
+/* Image overlay gradient */
+.img-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(10, 19, 34, 0.95) 0%,
+    rgba(10, 19, 34, 0.4) 50%,
+    rgba(10, 19, 34, 0.1) 100%
+  );
+}
+
+/* Mobile hamburger */
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobile-menu {
+  animation: slide-in 0.2s ease-out;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--card-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

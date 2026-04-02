@@ -1,0 +1,41 @@
+{
+  "name": "JustNowPublish",
+  "short_name": "JustNow",
+  "description": "Breaking news, tech, finance, world events, and sports. Real-time updates delivered first.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0B1220",
+  "background_color": "#0B1220",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/assets/generated/icon-192x192.dim_192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/generated/icon-512x512-transparent.dim_512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Tech News",
+      "short_name": "Tech",
+      "url": "/?category=TECH",
+      "description": "Latest tech news"
+    },
+    {
+      "name": "Finance News",
+      "short_name": "Finance",
+      "url": "/?category=FINANCE",
+      "description": "Latest finance news"
+    }
+  ],
+  "categories": ["news", "magazines"],
+  "screenshots": []
+}
